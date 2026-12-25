@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can I Bunk?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Can I Bunk?</h1>
+      <p class="subtitle">Track your attendance, one class at a time.</p>
+    </header>
+
+    <section class="card">
+      <h2>Required attendance</h2>
+      <form id="percent-form">
+        <input
+          id="percent-input"
+          type="number"
+          min="0"
+          max="100"
+          step="1"
+        >
+        <button type="submit">Save</button>
+      </form>
+      <p id="percent-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="form-title">Add a subject</h2>
+      <form id="subject-form">
+        <input
+          id="subject-input"
+          type="text"
+          placeholder="Subject name (e.g. Data Structures)"
+          autocomplete="off"
+        >
+        <button type="submit" id="submit-btn">Add</button>
+      </form>
+      <p id="form-message" class="message"></p>
+    </section>
+
+    <section class="card hidden" id="counts-card">
+      <h2 id="counts-title">Edit counts</h2>
+      <form id="counts-form" class="counts-form">
+        <label class="counts-label">
+          Present
+          <input id="counts-present" type="number" min="0" step="1">
+        </label>
+        <label class="counts-label">
+          Absent
+          <input id="counts-absent" type="number" min="0" step="1">
+        </label>
+        <div class="counts-actions">
+          <button type="submit">Save counts</button>
+          <button type="button" id="counts-cancel" class="btn-edit">Cancel</button>
+        </div>
+      </form>
+      <p id="counts-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>My subjects</h2>
+        <button type="button" id="undo-btn" class="btn-small btn-edit" disabled>Undo</button>
+      </div>
+      <p id="undo-message" class="undo-message"></p>
+      <p id="empty-message" class="empty">No subjects yet. Add your first subject above.</p>
+      <ul id="subject-list" class="subject-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
